@@ -62,7 +62,7 @@ const Header = () => {
             {/* Logo */}
             <Link to="/" className="text-3xl font-bold text-gray-900 dark:text-white flex items-center gap-2 group">
               <span className="transform group-hover:scale-110 transition-transform">🛒</span>
-              <span>SHOPORA</span>
+              <span>NEXACART</span>
             </Link>
 
             {/* Desktop Navigation */}

@@ -1,5 +1,5 @@
 {
-  "name": "shopora",
+  "name": "nexacart",
   "version": "1.0.0",
   "description": "Full-stack MERN e-commerce application",
   "main": "backend/server.js",
@@ -27,7 +27,7 @@
     "react",
     "nodejs"
   ],
-  "author": "Shopora Team",
+  "author": "NexaCart Team",
   "license": "MIT",
   "dependencies": {
     "i18next": "^23.0.1",

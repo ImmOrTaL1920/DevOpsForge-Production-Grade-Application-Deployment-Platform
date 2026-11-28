@@ -47,7 +47,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Health check route
 app.get('/', (req, res) => {
-  res.json({ message: 'Shopora API is running...' });
+  res.json({ message: 'NexaCart API is running...' });
 });
 
 // API Routes

@@ -17,7 +17,7 @@ const sendOrderConfirmation = async (email, orderDetails, lng = 'en') => {
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: email,
-      subject: `${i18next.t('email.orderConfirmationSubject', { lng })} - Shopora`,
+      subject: `${i18next.t('email.orderConfirmationSubject', { lng })} - NexaCart`,
       html: `
         <h1>${i18next.t('email.orderReceived', { lng })}</h1>
         <p>Order ID: ${orderDetails._id}</p>
@@ -38,7 +38,7 @@ const sendOrderShipped = async (email, orderDetails, lng = 'en') => {
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: email,
-      subject: `${i18next.t('email.orderShippedSubject', { lng, defaultValue: 'Your Order Has Been Shipped' })} - Shopora`,
+      subject: `${i18next.t('email.orderShippedSubject', { lng, defaultValue: 'Your Order Has Been Shipped' })} - NexaCart`,
       html: `
         <h1>${i18next.t('email.orderShippedTitle', { lng, defaultValue: 'Your order is on its way!' })}</h1>
         <p>Order ID: ${orderDetails._id}</p>

@@ -27,7 +27,7 @@ cd ..
 ```env
 NODE_ENV=development
 PORT=5000
-MONGO_URI=mongodb://localhost:27017/shopora
+MONGO_URI=mongodb://localhost:27017/nexacart
 JWT_SECRET=your_super_secret_jwt_key
 CLIENT_URL=http://localhost:5173
 ```

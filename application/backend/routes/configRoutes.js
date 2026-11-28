@@ -14,7 +14,7 @@ router.get('/stripe', (req, res) => {
 // @access  Public
 router.get('/', (req, res) => {
   res.json({
-    appName: 'Shopora',
+    appName: 'NexaCart',
     version: '1.0.0',
     environment: process.env.NODE_ENV,
     features: {

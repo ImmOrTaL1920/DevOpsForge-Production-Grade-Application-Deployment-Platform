@@ -45,7 +45,7 @@ const ContactPage = () => {
                 </div>
                 <div>
                   <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Email</p>
-                  <p className="text-gray-900 dark:text-white">support@shopora.com</p>
+                  <p className="text-gray-900 dark:text-white">support@nexacart.com</p>
                 </div>
                 <div>
                   <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Address</p>
