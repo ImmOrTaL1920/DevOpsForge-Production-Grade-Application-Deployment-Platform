@@ -17,7 +17,7 @@ const CheckoutPage = () => {
     postalCode: '',
     country: '',
   });
-  const [paymentMethod, setPaymentMethod] = useState('stripe');
+  const [paymentMethod, setPaymentMethod] = useState('Stripe');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -152,8 +152,8 @@ const CheckoutPage = () => {
                   <input
                     type="radio"
                     name="paymentMethod"
-                    value="stripe"
-                    checked={paymentMethod === 'stripe'}
+                    value="Stripe"
+                    checked={paymentMethod === 'Stripe'}
                     onChange={(e) => setPaymentMethod(e.target.value)}
                     className="w-4 h-4"
                   />
@@ -164,8 +164,8 @@ const CheckoutPage = () => {
                   <input
                     type="radio"
                     name="paymentMethod"
-                    value="paypal"
-                    checked={paymentMethod === 'paypal'}
+                    value="PayPal"
+                    checked={paymentMethod === 'PayPal'}
                     onChange={(e) => setPaymentMethod(e.target.value)}
                     className="w-4 h-4"
                   />

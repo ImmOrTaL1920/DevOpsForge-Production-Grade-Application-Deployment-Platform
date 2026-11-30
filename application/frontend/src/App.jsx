@@ -29,6 +29,7 @@ import BrandsPage from './pages/BrandsPage';
 import LandingPage from './pages/LandingPage';
 import LookbookPage from './pages/LookbookPage';
 import WishlistPage from './pages/WishlistPage';
+import OrderPage from './pages/OrderPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 import './App.css';
@@ -59,6 +60,7 @@ function App() {
                     <Route path="/landing" element={<LandingPage />} />
                     <Route path="/lookbook" element={<LookbookPage />} />
                     <Route path="/wishlist" element={<WishlistPage />} />
+                    <Route path="/order/:id" element={<OrderPage />} />
                     <Route path="*" element={<NotFoundPage />} />
                   </Routes>
                 </main>

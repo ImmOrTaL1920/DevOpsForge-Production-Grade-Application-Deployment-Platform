@@ -42,7 +42,7 @@ export const CartProvider = ({ children }) => {
     try {
       setLoading(true);
       const { data } = await axios.get('/cart');
-      setCartItems(data.items || []);
+      setCartItems(data || []);
     } catch (error) {
       console.error('Failed to fetch cart:', error);
     } finally {
@@ -57,7 +57,7 @@ export const CartProvider = ({ children }) => {
           productId: product._id,
           quantity,
         });
-        setCartItems(data.items);
+        setCartItems(data || []);
         toast.success(`${product.name} added to cart!`);
       } else {
         // Guest cart logic
@@ -88,7 +88,7 @@ export const CartProvider = ({ children }) => {
 
       if (isAuthenticated) {
         const { data } = await axios.put(`/cart/${productId}`, { quantity });
-        setCartItems(data.items);
+        setCartItems(data || []);
       } else {
         setCartItems(cartItems.map(item =>
           item.product._id === productId ? { ...item, quantity } : item
@@ -104,7 +104,7 @@ export const CartProvider = ({ children }) => {
     try {
       if (isAuthenticated) {
         const { data } = await axios.delete(`/cart/${productId}`);
-        setCartItems(data.items);
+        setCartItems(data || []);
         toast.success('Item removed from cart');
       } else {
         setCartItems(cartItems.filter(item => item.product._id !== productId));
