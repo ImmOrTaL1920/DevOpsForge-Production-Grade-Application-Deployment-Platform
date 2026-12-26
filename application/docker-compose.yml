@@ -65,7 +65,7 @@ services:
       - nexacart-network
 
   frontend:
-    image: nexacart-frontend:1.0
+    image: nexacart-frontend:1.1
     build:
       context: ./frontend
       dockerfile: Dockerfile
