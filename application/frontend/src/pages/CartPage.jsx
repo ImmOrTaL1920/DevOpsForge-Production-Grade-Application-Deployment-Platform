@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { FaTrash, FaMinus, FaPlus } from 'react-icons/fa';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../context/useCart';
 import { formatPrice } from '../utils/helpers';
 
 const CartPage = () => {

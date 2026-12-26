@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 
 const RegisterPage = () => {
   const [name, setName] = useState('');
@@ -31,7 +31,7 @@ const RegisterPage = () => {
       setLoading(true);
       await register(name, email, password);
       navigate('/');
-    } catch (error) {
+    } catch {
       // Error handled in AuthContext
     } finally {
       setLoading(false);

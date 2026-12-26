@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import Rating from './Rating';
 import { formatPrice } from '../utils/helpers';
 import { FaShoppingCart, FaHeart } from 'react-icons/fa';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../context/useCart';
 
 const ProductCard = ({ product, viewMode = 'grid' }) => {
   const { addToCart } = useCart();

@@ -5,19 +5,8 @@ import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
 import { productService } from '../services';
 import { toast } from 'react-toastify';
-import { useTranslation } from 'react-i18next';
 
-const HomePage = () => {
-  const [featuredProducts, setFeaturedProducts] = useState([]);
-  const [topRatedProducts, setTopRatedProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [activeTab, setActiveTab] = useState('new');
-  const [sidebarHeight, setSidebarHeight] = useState(0);
-  const sidebarRef = useRef(null);
-  const { t } = useTranslation();
-
-  const categories = [
+const categories = [
     { id: 'all', name: 'All Products', icon: '🛍️' },
     { 
       id: 'furniture', 
@@ -87,6 +76,14 @@ const HomePage = () => {
     },
   ];
 
+const HomePage = () => {
+  const [featuredProducts, setFeaturedProducts] = useState([]);
+  const [topRatedProducts, setTopRatedProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState('new');
+  const [sidebarHeight, setSidebarHeight] = useState(0);
+  const sidebarRef = useRef(null);
+
   useEffect(() => {
     fetchProducts();
   }, []);
@@ -96,7 +93,7 @@ const HomePage = () => {
     if (sidebarRef.current) {
       setSidebarHeight(sidebarRef.current.offsetHeight);
     }
-  }, [categories, loading]);
+  }, [loading]);
 
   const fetchProducts = async () => {
     try {
@@ -107,16 +104,12 @@ const HomePage = () => {
       ]);
       setFeaturedProducts(featured.data.products || []);
       setTopRatedProducts(topRated.data || []);
-    } catch (error) {
+    } catch  {
       toast.error('Failed to load products');
     } finally {
       setLoading(false);
     }
   };
-
-  const filteredProducts = selectedCategory === 'all' 
-    ? featuredProducts 
-    : featuredProducts.filter(p => p.category?.toLowerCase().includes(selectedCategory));
 
   if (loading) return <Loader />;
 
