@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback} from 'react';
 import { useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
@@ -54,33 +54,38 @@ const ProductsPage = () => {
     { value: 'newest', label: 'Newest First' },
   ];
 
-  useEffect(() => {
-    fetchProducts();
-  }, [filters, pagination.currentPage]);
+  // Fetch products whenever filters or current page change
+const fetchProducts = useCallback(async () => {
+  try {
+    setLoading(true);
 
-  const fetchProducts = async () => {
-    try {
-      setLoading(true);
-      const params = {
-        page: pagination.currentPage,
-        limit: 12,
-        ...filters,
-      };
-      
-      const { data } = await productService.getAll(params);
-      setProducts(data.products || []);
-      setPagination({
-        currentPage: data.page || 1,
-        totalPages: data.pages || 1,
-        total: data.total || 0,
-      });
-    } catch (error) {
-      toast.error('Failed to load products');
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    const params = {
+      page: pagination.currentPage,
+      limit: 12,
+      ...filters,
+    };
+
+    const { data } = await productService.getAll(params);
+
+    setProducts(data.products || []);
+
+    setPagination({
+      currentPage: data.page || 1,
+      totalPages: data.pages || 1,
+      total: data.total || 0,
+    });
+  } catch (error) {
+    toast.error('Failed to load products');
+    console.error(error);
+  } finally {
+    setLoading(false);
+  }
+}, [filters, pagination.currentPage]);
+
+// Fetch products when the fetch function changes
+useEffect(() => {
+  fetchProducts();
+}, [fetchProducts]);
 
   const handleSearchChange = debounce((value) => {
     setFilters({ ...filters, keyword: value });
@@ -102,7 +107,7 @@ const ProductsPage = () => {
   };
 
   const updateURL = (params) => {
-    const filtered = Object.entries(params).filter(([_, v]) => v !== '');
+    const filtered = Object.entries(params).filter(([, value]) => value !== '');
     setSearchParams(Object.fromEntries(filtered));
   };
 

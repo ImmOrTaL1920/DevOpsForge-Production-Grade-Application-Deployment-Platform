@@ -93,6 +93,8 @@ export const debounce = (func, wait) => {
  */
 export const getImageUrl = (imagePath) => {
   if (!imagePath) return '/placeholder.png';
+
   if (imagePath.startsWith('http')) return imagePath;
-  return `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${imagePath}`;
+
+  return imagePath.startsWith('/') ? imagePath : `/${imagePath}`;
 };

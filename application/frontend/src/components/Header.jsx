@@ -1,17 +1,16 @@
 import { Link } from 'react-router-dom';
 import { FaShoppingCart, FaUser, FaBars, FaTimes, FaMoon, FaSun, FaEnvelope, FaPhone, FaHeart, FaExchangeAlt, FaSearch } from 'react-icons/fa';
 import { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import { useCart } from '../context/CartContext';
-import { useTheme } from '../context/ThemeContext';
+import { useAuth } from '../context/useAuth';
+import { useCart } from '../context/useCart';
+import { useTheme } from '../context/useTheme';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { user, logout, isAdmin } = useAuth();
+  const { user, logout } = useAuth();
   const { getCartCount } = useCart();
   const { theme, toggleTheme } = useTheme();
   const cartCount = getCartCount();
-
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (

@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/useAuth';
+import { useCart } from '../context/useCart';
 import { orderService } from '../services';
 import { formatPrice } from '../utils/helpers';
 import { toast } from 'react-toastify';
 
 const CheckoutPage = () => {
   const navigate = useNavigate();
-  const { user, isAuthenticated } = useAuth();
+  const { isAuthenticated } = useAuth();
   const { cartItems, getCartTotal, clearCart } = useCart();
   
   const [shippingInfo, setShippingInfo] = useState({

@@ -1,0 +1,94 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    container_name: nexacart-mongodb
+    restart: unless-stopped
+
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?Mongo root username required}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Mongo root password required}
+      MONGO_INITDB_DATABASE: nexacart
+
+      MONGO_APP_USERNAME: ${MONGO_APP_USERNAME:?Mongo app username required}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?Mongo app password required}
+
+    volumes:
+      - mongodb-data:/data/db
+      - ./mongo-init/01-create-app-user.js:/docker-entrypoint-initdb.d/01-create-app-user.js:ro
+
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - 'mongosh --quiet --username "$$MONGO_INITDB_ROOT_USERNAME" --password "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "db.adminCommand({ ping: 1 }).ok" | grep -q 1'
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+    networks:
+      - nexacart-network
+
+  backend:
+    image: nexacart-backend:1.2
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nexacart-backend
+    restart: unless-stopped
+    init: true
+
+    environment:
+      NODE_ENV: production
+      PORT: 5500
+      MONGO_URI: "mongodb://${MONGO_APP_USERNAME}:${MONGO_APP_PASSWORD}@mongodb:27017/nexacart?authSource=nexacart"
+      JWT_SECRET: ${JWT_SECRET:?JWT secret required}
+
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - "CMD"
+        - "node"
+        - "-e"
+        - "fetch('http://127.0.0.1:5500/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+    security_opt:
+      - no-new-privileges:true
+
+    networks:
+      - nexacart-network
+
+  frontend:
+    image: nexacart-frontend:1.1
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nexacart-frontend
+    restart: unless-stopped
+    ports:
+      - "80:8080"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    security_opt:
+      - no-new-privileges:true
+
+    networks:
+      - nexacart-network
+
+volumes:
+  mongodb-data:
+    name: nexacart-mongodb-data
+
+networks:
+  nexacart-network:
+    name: nexacart-network
+    driver: bridge

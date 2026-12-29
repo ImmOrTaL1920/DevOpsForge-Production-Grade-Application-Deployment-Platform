@@ -6,27 +6,6 @@ const SalePopup = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
 
-  const products = [
-    {
-      name: 'Off-Shoulder Knit Sweater',
-      price: 'Rs. 6,300.00',
-      image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&h=500&fit=crop',
-      badge: null
-    },
-    {
-      name: 'Draped Mock Neck Tee',
-      price: 'From Rs. 4,500.00',
-      image: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=400&h=500&fit=crop',
-      badge: 'NEW'
-    },
-    {
-      name: 'V-Neck Wool Blend Sweater',
-      price: 'Rs. 6,800.00',
-      image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=500&fit=crop',
-      badge: null
-    }
-  ];
-
   useEffect(() => {
     const timer = setTimeout(() => {
       const hasSeenPopup = sessionStorage.getItem('salePopupSeen');

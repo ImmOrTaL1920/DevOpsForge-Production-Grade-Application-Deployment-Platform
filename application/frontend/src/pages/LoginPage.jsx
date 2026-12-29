@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 
 const LoginPage = () => {
   const [email, setEmail] = useState('');
@@ -20,7 +20,7 @@ const LoginPage = () => {
       setLoading(true);
       await login(email, password);
       navigate(redirect);
-    } catch (error) {
+    } catch {
       // Error handled in AuthContext
     } finally {
       setLoading(false);
